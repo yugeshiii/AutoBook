@@ -1,0 +1,26 @@
+{
+  "name": "autobook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "tsx scripts/dev-start.ts",
+    "benchmark": "tsx scripts/benchmark-mock.ts",
+    "dev:coordinator": "npm --workspace=@autobook/coordinator run dev",
+    "dev:worker": "npm --workspace=@autobook/worker run dev",
+    "dev:ui": "npm --workspace=@autobook/ui run dev",
+    "dev:mock": "npm --workspace=@autobook/mock-site run dev",
+    "build:shared": "npm --workspace=@autobook/shared run build",
+    "build": "npm run build:shared && npm --workspace=@autobook/coordinator run build && npm --workspace=@autobook/worker run build && npm --workspace=@autobook/mock-site run build && npm --workspace=@autobook/ui run build",
+    "typecheck": "npm run build:shared && npm --workspace=@autobook/coordinator run typecheck && npm --workspace=@autobook/worker run typecheck && npm --workspace=@autobook/mock-site run typecheck && npm --workspace=@autobook/ui run typecheck",
+    "test": "npm run build:shared && npm --workspace=@autobook/shared run test && npm --workspace=@autobook/coordinator run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
